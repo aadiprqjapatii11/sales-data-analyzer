@@ -47,29 +47,26 @@ if uploaded_file is not None:
         st.write(df.describe())
 
     st.subheader("Download Reports")
-    
-    excel_buffer = io.BytesIO()
-    
-    with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
-        df.to_excel(writer, index=False, sheet_name="Sales Data")
-        df.describe().to_excel(writer, sheet_name="Sales Summary")
-    
-    st.download_button(
-        label="Download Excel Report",
-        data=excel_buffer.getvalue(),
-        file_name="sales_report.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    )
 
-    st.success("Sales analysis completed successfully!")
+        excel_buffer = io.BytesIO()
+
+        with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
+            df.to_excel(writer, index=False, sheet_name="Sales Data")
+            df.describe().to_excel(writer, sheet_name="Sales Summary")
+
+        st.download_button(
+            label="Download Excel Report",
+            data=excel_buffer.getvalue(),
+            file_name="sales_report.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        )
+
+        st.success("Sales analysis completed successfully!")
 
     else:
         st.error(
             "CSV must contain Product, Sales and Quantity columns."
         )
-
-else:
-    st.info("Please upload a CSV file to start analysis.")
 
     sample_data = pd.DataFrame({
         "Product": ["Laptop", "Mobile", "Tablet", "Laptop", "Mobile"],
