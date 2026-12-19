@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+import io
 
 st.set_page_config(
     page_title="Sales Data Analyzer",
@@ -45,6 +46,21 @@ if uploaded_file is not None:
         st.subheader("Sales Summary")
         st.write(df.describe())
 
+    st.subheader("Download Reports")
+    
+    excel_buffer = io.BytesIO()
+    
+    with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
+        df.to_excel(writer, index=False, sheet_name="Sales Data")
+        df.describe().to_excel(writer, sheet_name="Sales Summary")
+    
+    st.download_button(
+        label="Download Excel Report",
+        data=excel_buffer.getvalue(),
+        file_name="sales_report.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
         st.success("Sales analysis completed successfully!")
 
     else:
@@ -62,4 +78,4 @@ else:
     })
 
     st.subheader("Sample Sales Data")
-    st.dataframe(sample_data, use_container_width=True)
+   
