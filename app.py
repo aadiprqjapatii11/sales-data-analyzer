@@ -61,7 +61,7 @@ if uploaded_file is not None:
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
 
-        st.success("Sales analysis completed successfully!")
+    st.success("Sales analysis completed successfully!")
 
     else:
         st.error(
