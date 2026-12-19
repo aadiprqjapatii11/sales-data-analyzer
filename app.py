@@ -48,9 +48,9 @@ if uploaded_file is not None:
 
     st.subheader("Download Reports")
 
-        excel_buffer = io.BytesIO()
+    excel_buffer = io.BytesIO()
 
-        with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
+    with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
             df.to_excel(writer, index=False, sheet_name="Sales Data")
             df.describe().to_excel(writer, sheet_name="Sales Summary")
 
